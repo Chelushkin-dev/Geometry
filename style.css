@@ -1,0 +1,608 @@
+/* =========================================================
+   ОЛИМПИАДНАЯ ГЕОМЕТРИЯ — ЕДИНЫЙ СТИЛЬ (СВЕТЛАЯ / ТЁМНАЯ ТЕМА)
+   Оформление блоков — по мотивам LaTeX tcolorbox (как в plan_geom.tex)
+   ========================================================= */
+
+:root {
+  --bg: #f8f9fb;
+  --bg-alt: #ffffff;
+  --bg-panel: #ffffff;
+  --text: #222222;
+  --text-muted: #666666;
+  --border: #d9e2ec;
+  --border-soft: #eef1f5;
+
+  --blue: #1450a0;
+  --blue-soft: #eef4fb;
+  --red: #b41e28;
+  --red-soft: #fbe9ea;
+  --green: #1e6e32;
+  --green-soft: #e8f5ec;
+  --orange: #c8641e;
+  --orange-soft: #fdf6ef;
+  --grey: #8c8c8c;
+
+  /* Цвета заголовков-плашек (tcolorbox) */
+  --def-color: #96501a;
+  --thm-color: #005a82;
+  --prop-color: #c8641e;
+  --ex-color: #1e643c;
+  --col-color: #1e6e32;
+  --fact-color: #1450a0;
+  --remark-color: #5a5a5a;
+
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --radius: 4px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --math-font: "Cambria Math", "Times New Roman", serif;
+}
+
+/* ---------- Тёмная тема ---------- */
+html[data-theme="dark"] {
+  --bg: #14171c;
+  --bg-alt: #1c2027;
+  --bg-panel: #1c2027;
+  --text: #e6e9ee;
+  --text-muted: #9aa3ad;
+  --border: #2e3440;
+  --border-soft: #252a33;
+
+  --blue: #5b9bd5;
+  --blue-soft: #1a2634;
+  --red: #e5737a;
+  --red-soft: #2a1c1e;
+  --green: #5fbf78;
+  --green-soft: #16291d;
+  --orange: #e0954d;
+  --orange-soft: #2a2016;
+  --grey: #6b7280;
+
+  --def-color: #b0692a;
+  --thm-color: #2a8ab8;
+  --prop-color: #d67a33;
+  --ex-color: #3a9a5c;
+  --col-color: #5fbf78;
+  --fact-color: #5b9bd5;
+  --remark-color: #9aa3ad;
+
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- База ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text) !important;
+  background: var(--bg) !important;
+  padding: 0 16px 60px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6, p, li, span, div, strong, em, b, i, label, summary, td, th {
+  color: var(--text);
+}
+
+a { color: var(--blue) !important; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 1.9rem; margin: 1.5em 0 0.8em; padding-bottom: 0.3em; border-bottom: 2px solid var(--border); }
+h2 { font-size: 1.45rem; margin: 2em 0 0.7em; color: var(--blue) !important; }
+h3 { font-size: 1.15rem; margin: 1.4em 0 0.5em; }
+p { margin: 0.6em 0; }
+
+/* ---------- Навигация ---------- */
+.chapter-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin: 0 -16px 24px;
+  padding: 0 16px;
+}
+
+.chapter-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.chapter-nav a {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  color: var(--text) !important;
+}
+.chapter-nav a:hover,
+.chapter-nav a.active {
+  background: var(--blue-soft);
+  color: var(--blue) !important;
+  text-decoration: none;
+}
+
+/* ---------- Кнопки темы ---------- */
+.theme-toggle,
+.theme-toggle-standalone {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text) !important;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.theme-toggle:hover,
+.theme-toggle-standalone:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.theme-toggle:active,
+.theme-toggle-standalone:active { transform: scale(0.96); }
+
+.theme-toggle-standalone { position: fixed; top: 14px; right: 18px; z-index: 100; }
+
+/* ---------- Титульный лист ---------- */
+.titlepage {
+  max-width: 760px;
+  margin: 90px auto 40px;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.titlepage h1 { border: none; font-size: 2.4rem; margin: 0 0 0.2em; }
+.titlepage .subtitle { font-size: 1.4rem; color: var(--blue) !important; margin-bottom: 1.2em; }
+.titlepage .authors { margin: 2em 0 1em; font-size: 1rem; line-height: 1.7; }
+.titlepage .date { color: var(--text-muted) !important; font-size: 0.9rem; }
+
+/* ---------- Содержание (TOC) ---------- */
+.toc {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  background: var(--bg-panel);
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.toc-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.toc-header h2 { margin: 0; border: none; }
+.toc-buttons button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text) !important;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-left: 6px;
+}
+.toc-buttons button:hover { background: var(--blue-soft); border-color: var(--blue); }
+.toc details { border-top: 1px solid var(--border-soft); padding: 8px 0; }
+.toc details:first-of-type { border-top: none; }
+.toc summary { cursor: pointer; font-weight: 600; padding: 6px 0; color: var(--text) !important; }
+.toc summary:hover { color: var(--blue) !important; }
+.toc ul {
+  list-style: none;
+  margin: 6px 0 12px;
+  padding-left: 20px;
+  border-left: 2px solid var(--border-soft);
+}
+.toc ul li { margin: 4px 0; }
+.toc ul a { font-size: 0.92rem; color: var(--text-muted) !important; }
+.toc ul a:hover { color: var(--blue) !important; text-decoration: none; }
+
+/* =========================================================
+   БЛОКИ-КОНСПЕКТЫ в стиле LaTeX tcolorbox
+   ========================================================= */
+
+.definition,
+.theorem,
+.property,
+.fact-box,
+.example,
+.remark,
+.info,
+.consequence {
+  position: relative;
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  padding: 0 20px 14px;
+  margin: 18px 0;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  border-left: 1.5px solid var(--border);
+}
+
+.definition *,
+.theorem *,
+.property *,
+.fact-box *,
+.example *,
+.remark *,
+.info *,
+.consequence * { color: var(--text); }
+
+/* Рамки и цвета по типам */
+.definition  { border-color: var(--def-color); background: var(--bg-panel); }
+.theorem    { border-color: var(--thm-color); background: var(--bg-panel); }
+.property   { border-color: var(--prop-color); background: var(--orange-soft); }
+.fact-box   { border-color: var(--fact-color); background: var(--blue-soft); }
+.example    { border-color: var(--ex-color); background: var(--green-soft); }
+.remark     { border-color: var(--remark-color); background: var(--bg-alt); font-style: italic; }
+.info       { border-color: var(--fact-color); background: var(--blue-soft); }
+.consequence{ border-color: var(--col-color); background: var(--bg-panel); }
+
+/* Заголовок-плашка сверху */
+.definition > .label,
+.theorem > .label,
+.property > .label,
+.fact-box > .label,
+.example > .label,
+.remark > .label,
+.info > .label,
+.consequence > .label {
+  display: block;
+  margin: 0 -20px 12px;
+  padding: 7px 20px;
+  font-weight: 700;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  color: #ffffff !important;
+}
+
+.definition > .label  { background: var(--def-color);  color: #ffffff !important; }
+.theorem > .label    { background: var(--thm-color);  color: #ffffff !important; }
+.property > .label   { background: var(--prop-color); color: #ffffff !important; }
+.fact-box > .label   { background: var(--fact-color); color: #ffffff !important; }
+.example > .label    { background: var(--ex-color);   color: #ffffff !important; }
+.consequence > .label{ background: var(--col-color);  color: #ffffff !important; }
+
+.remark > .label { background: transparent; color: var(--remark-color) !important; padding: 8px 0 4px; margin: 0 0 4px; border-bottom: 1px solid var(--border-soft); }
+.info > .label   { background: transparent; color: var(--fact-color) !important; padding: 8px 0 4px; margin: 0 0 4px; border-bottom: 1px solid var(--border-soft); }
+
+.definition > .label:not(:first-child),
+.theorem > .label:not(:first-child),
+.property > .label:not(:first-child),
+.fact-box > .label:not(:first-child),
+.example > .label:not(:first-child),
+.consequence > .label:not(:first-child) {
+  display: inline-block;
+  margin: 8px 0 4px;
+  padding: 0;
+  background: transparent !important;
+  color: inherit !important;
+  border-radius: 0;
+}
+
+/* Формулы */
+.formula-block {
+  display: block;
+  text-align: center;
+  margin: 12px 0;
+  padding: 8px 12px;
+  background: var(--bg-alt);
+  border-radius: 6px;
+  font-family: var(--math-font);
+  font-size: 1.1em;
+}
+
+.math {
+  font-family: var(--math-font);
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--text) !important;
+}
+
+/* =========================================================
+   РИСУНКИ В БЛОКАХ — с жёстким ограничением размеров
+   ========================================================= */
+
+.def-with-fig {
+  display: flow-root;
+}
+
+.def-with-fig > .fig-right {
+  float: right;
+  width: 220px;
+  max-width: 42%;
+  margin: 12px 0 12px 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Ограничиваем SVG и img: не даём им раздуваться */
+.def-with-fig > .fig-right svg,
+.def-with-fig > .fig-right img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  max-height: 240px;
+  margin: 0 auto;
+}
+
+/* Если внутри .def-with-fig есть вложенные блоки — картинка не плавает */
+.def-with-fig:has(> .definition, > .theorem, > .property, > .fact-box, > .example, > .consequence) > .fig-right {
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 12px auto;
+}
+
+.def-with-fig .def-with-fig > .fig-right {
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 12px auto;
+}
+
+.def-with-fig > .fig-right:first-child {
+  margin-top: 12px;
+}
+
+.fig-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted) !important;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* ---------- Таблицы ---------- */
+.property table, table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.95rem;
+}
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--blue); color: #fff !important; font-weight: 600; }
+tr:nth-child(even) td { background: var(--bg-alt); }
+
+/* ---------- Сравнительная таблица ---------- */
+.table-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 1.2em 0;
+  background: var(--bg-panel);
+  -webkit-overflow-scrolling: touch;
+}
+
+.compare-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.compare-table th,
+.compare-table td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.compare-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--blue);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.compare-table tbody td:first-child {
+  text-align: left;
+  font-weight: 500;
+  background: var(--bg-alt);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.compare-table tbody tr:nth-child(even) td:first-child { background: var(--bg-alt); }
+
+.compare-table td.yes { color: var(--green) !important; background: var(--green-soft); font-weight: 700; }
+.compare-table td.no  { color: var(--red) !important;   background: var(--red-soft);   font-weight: 700; }
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 720px) {
+  body { font-size: 15px; padding: 0 10px 40px; }
+  .chapter-nav { margin: 0 -10px 18px; padding: 0 10px; }
+  .chapter-nav ul { gap: 4px 8px; }
+  .chapter-nav a { padding: 4px 7px; font-size: 0.82rem; }
+  .titlepage { margin: 70px 10px 30px; padding: 26px 16px; }
+  .titlepage h1 { font-size: 1.8rem; }
+  .toc { padding: 16px; }
+  .def-with-fig > .fig-right,
+  .def-with-fig:has(> .definition, > .theorem, > .property, > .fact-box, > .example, > .consequence) > .fig-right,
+  .def-with-fig .def-with-fig > .fig-right {
+    float: none;
+    width: auto;
+    max-width: 100%;
+    margin: 12px auto;
+  }
+  .def-with-fig > .fig-right svg,
+  .def-with-fig > .fig-right img {
+    max-width: 100%;
+    max-height: 200px;
+  }
+  .compare-table { font-size: 0.8rem; }
+  .compare-table th, .compare-table td { padding: 6px 8px; }
+}
+
+/* ---------- Скроллбары в тёмной теме ---------- */
+html[data-theme="dark"] .table-wrap::-webkit-scrollbar,
+html[data-theme="dark"] .compare-table::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-theme="dark"] .table-wrap::-webkit-scrollbar-thumb,
+html[data-theme="dark"] .compare-table::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+html[data-theme="dark"] .table-wrap::-webkit-scrollbar-track,
+html[data-theme="dark"] .compare-table::-webkit-scrollbar-track { background: var(--bg); }
+/* =========================================================
+   ЛАЙТБОКС ДЛЯ ИЗОБРАЖЕНИЙ (SVG и IMG)
+   ========================================================= */
+
+.fig-right svg.zoomable,
+.fig-right img.zoomable {
+  cursor: zoom-in;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 4px;
+}
+
+.fig-right svg.zoomable:hover,
+.fig-right img.zoomable:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.fig-right svg.zoomable:focus-visible,
+.fig-right img.zoomable:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Модальное окно */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  background: rgba(10, 12, 16, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.lightbox.is-open {
+  display: block;
+}
+
+.lightbox-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px 16px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: min(94vw, 1600px);
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* SVG в лайтбоксе: растягивается по доступному пространству */
+.lightbox-svg {
+  display: block;
+  width: min(94vw, 1200px);
+  height: auto;
+  max-height: 86vh;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Кнопки */
+.lightbox-close,
+.lightbox-open {
+  position: absolute;
+  top: 12px;
+  z-index: 10000;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.lightbox-close { right: 12px; }
+.lightbox-open { right: 64px; font-size: 1.1rem; }
+
+.lightbox-close:hover,
+.lightbox-open:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.lightbox-close:active,
+.lightbox-open:active {
+  transform: scale(0.94);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 720px) {
+  .lightbox-stage {
+    padding: 56px 8px 8px;
+  }
+
+  .lightbox-img {
+    max-width: 96vw;
+    max-height: 84vh;
+    border-radius: 4px;
+  }
+
+  .lightbox-svg {
+    width: 96vw;
+    max-height: 82vh;
+  }
+
+  .lightbox-close,
+  .lightbox-open {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+  }
+
+  .lightbox-close { right: 10px; top: 10px; }
+  .lightbox-open { right: 62px; top: 10px; }
+}
+
+/* Уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .fig-right svg.zoomable,
+  .fig-right img.zoomable {
+    transition: none;
+  }
+}

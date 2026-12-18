@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основные геометрические объекты — Олимпиадная геометрия</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="chapter-nav">
+  <ul>
+    <li><a href="index.html">Содержание</a></li>
+    <li><a href="basics.html">Основы</a></li>
+    <li><a href="lines.html">Прямые</a></li>
+    <li><a href="triangle.html">Треугольник</a></li>
+    <li><a href="trigonometry.html">Тригонометрия</a></li>
+    <li><a href="quadrilaterals.html">Четырёхугольники</a></li>
+    <li><a href="circle.html">Окружность</a></li>
+    <li><a href="triangle-circle.html">Треугольник и окружность</a></li>
+    <li><button type="button" class="theme-toggle" aria-label="Переключить тему">🌙 Тёмная</button></li>
+  </ul>
+</nav>
+
+<h1 id="ch1">1. Основные геометрические объекты и определения</h1>
+
+<h2 id="s1-1">1.1. Точка, прямая, плоскость</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="60" r="5" fill="#b41e28"/>
+      <text x="112" y="55" font-size="18" font-style="italic" fill="#b41e28">A</text>
+    </svg>
+    <div class="fig-caption">Точка A</div>
+  </div>
+  <span class="label">Определение (Точка).</span>
+  Простейший геометрический объект, не имеющий измерений (ни длины, ни ширины, ни высоты). Обозначается заглавными латинскими буквами: <span class="math">A, B, C, …</span>
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="50" x2="210" y2="50" stroke="#1450a0" stroke-width="2"/>
+      <text x="200" y="40" font-size="16" font-style="italic" fill="#1450a0">a</text>
+      <text x="12" y="35" font-size="12" fill="#666">∞</text>
+      <text x="196" y="35" font-size="12" fill="#666">∞</text>
+    </svg>
+    <div class="fig-caption">Прямая a (бесконечная)</div>
+  </div>
+  <span class="label">Определение (Прямая).</span>
+  Бесконечная линия, не имеющая ни начала, ни конца. Через любые две различные точки можно провести ровно одну прямую. Обозначается либо двумя точками <span class="math">AB</span>, либо малой латинской буквой <span class="math">a, b, c, …</span>
+</div>
+
+<div class="definition">
+  <span class="label">Определение (Плоскость).</span>
+  Бесконечная поверхность, не имеющая толщины. В планиметрии (а это наш случай) мы работаем в рамках одной плоскости.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="35" x2="210" y2="35" stroke="#1450a0" stroke-width="2"/>
+      <line x1="10" y1="85" x2="210" y2="85" stroke="#1e6e32" stroke-width="2"/>
+      <text x="200" y="25" font-size="16" font-style="italic" fill="#1450a0">a</text>
+      <text x="200" y="105" font-size="16" font-style="italic" fill="#1e6e32">b</text>
+    </svg>
+    <div class="fig-caption">Параллельные прямые a и b</div>
+  </div>
+  <span class="label">Определение (Параллельные прямые).</span>
+  Две прямые на плоскости называются параллельными, если они не пересекаются. Обозначение: <span class="math">a ∥ b</span>.
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Через точку, не лежащую на данной прямой, можно провести ровно одну прямую, параллельную данной.
+</div>
+
+<h2 id="s1-2">1.2. Углы и их виды</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="120" x2="180" y2="120" stroke="#1450a0" stroke-width="2"/>
+      <line x1="20" y1="120" x2="160" y2="30" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 60 120 A 40 40 0 0 0 50 100" fill="none" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="20" cy="120" r="3" fill="#b41e28"/>
+      <text x="8" y="135" font-size="16" font-style="italic" fill="#b41e28">O</text>
+      <text x="185" y="125" font-size="16" font-style="italic" fill="#1450a0">B</text>
+      <text x="165" y="25" font-size="16" font-style="italic" fill="#1450a0">A</text>
+      <text x="62" y="112" font-size="13" fill="#b41e28">α</text>
+    </svg>
+    <div class="fig-caption">Угол AOB</div>
+  </div>
+  <span class="label">Определение (Угол).</span>
+  Геометрическая фигура, образованная двумя лучами (сторонами угла), выходящими из одной точки (вершины угла). Обозначение: <span class="math">∠ABC</span>.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="120" x2="200" y2="20" stroke="#1450a0" stroke-width="2"/>
+      <line x1="20" y1="20" x2="200" y2="120" stroke="#1e6e32" stroke-width="2"/>
+      <circle cx="110" cy="70" r="3" fill="#b41e28"/>
+      <text x="114" y="82" font-size="11" fill="#666">O</text>
+
+      <!-- α (правый и левый) -->
+      <path d="M 123.98 62.23 A 16 16 0 0 1 123.98 77.77" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <path d="M 96.02 77.77 A 16 16 0 0 1 96.02 62.23" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+
+      <!-- β (верхний и нижний) -->
+      <path d="M 123.98 62.23 A 16 16 0 0 0 96.02 62.23" fill="none" stroke="#c8641e" stroke-width="1.5"/>
+      <path d="M 123.98 77.77 A 16 16 0 0 1 96.02 77.77" fill="none" stroke="#c8641e" stroke-width="1.5"/>
+
+      <text x="130" y="74" font-size="13" font-style="italic" fill="#b41e28">α</text>
+      <text x="76" y="74" font-size="13" font-style="italic" fill="#b41e28">α</text>
+      <text x="105" y="54" font-size="13" font-style="italic" fill="#c8641e">β</text>
+      <text x="105" y="94" font-size="13" font-style="italic" fill="#c8641e">β</text>
+    </svg>
+    <div class="fig-caption">Вертикальные углы: 1 и 2, 3 и 4</div>
+  </div>
+  <span class="label">Определение (Вертикальные углы).</span>
+  Два угла, у которых стороны одного являются продолжениями сторон другого. Вертикальные углы равны.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="30,20 190,20 200,120 20,120" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="30" cy="20" r="3" fill="#b41e28"/>
+      <circle cx="190" cy="20" r="3" fill="#b41e28"/>
+      <circle cx="200" cy="120" r="3" fill="#b41e28"/>
+      <circle cx="20" cy="120" r="3" fill="#b41e28"/>
+      <text x="15" y="16" font-size="14" font-style="italic" fill="#b41e28">A</text>
+      <text x="193" y="16" font-size="14" font-style="italic" fill="#b41e28">B</text>
+      <text x="205" y="130" font-size="14" font-style="italic" fill="#b41e28">C</text>
+      <text x="8" y="132" font-size="14" font-style="italic" fill="#b41e28">D</text>
+    </svg>
+    <div class="fig-caption">Противоположные углы: ∠A и ∠C, ∠B и ∠D</div>
+  </div>
+  <span class="label">Определение (Противоположные углы).</span>
+  Термин обычно применяется к четырёхугольникам: углы, не имеющие общей стороны.
+</div>
+
+<div class="property">
+  <span class="label">Свойства углов:</span>
+  <ol>
+    <li>Сумма смежных углов равна <span class="math">180°</span>.</li>
+    <li>Вертикальные углы равны.</li>
+    <li>Биссектрисы смежных углов перпендикулярны.</li>
+    <li>Биссектрисы вертикальных углов лежат на одной прямой.</li>
+  </ol>
+</div>
+
+<h2 id="s1-3">1.3. Биссектриса угла</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="110" x2="200" y2="110" stroke="#1450a0" stroke-width="2"/>
+      <line x1="30" y1="110" x2="170" y2="30" stroke="#1450a0" stroke-width="2"/>
+      <line x1="30" y1="110" x2="190" y2="68.9" stroke="#b41e28" stroke-width="2" stroke-dasharray="5,3"/>
+      <circle cx="30" cy="110" r="3" fill="#b41e28"/>
+
+      <!-- две половины угла -->
+      <path d="M 65 110 A 35 35 0 0 0 63.83 101.02" fill="none" stroke="#1e6e32" stroke-width="1.5"/>
+      <path d="M 63.83 101.02 A 35 35 0 0 0 60.39 92.64" fill="none" stroke="#1e6e32" stroke-width="1.5"/>
+
+      <text x="70" y="107" font-size="12" fill="#1e6e32">α</text>
+      <text x="70" y="95" font-size="12" fill="#1e6e32">α</text>
+      <text x="20" y="126" font-size="13" font-style="italic" fill="#b41e28">O</text>
+      <text x="198" y="115" font-size="13" font-style="italic">B</text>
+      <text x="172" y="25" font-size="13" font-style="italic">A</text>
+      <text x="160" y="64" font-size="12" font-style="italic" fill="#b41e28">C</text>
+    </svg>
+    <div class="fig-caption">Биссектриса OС делит ∠AOB на два равных угла</div>
+  </div>
+  <span class="label">Определение (Биссектриса угла).</span>
+  Луч, выходящий из вершины угла и делящий его на два равных угла.
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Биссектриса — это геометрическое место точек, равноудалённых от сторон угла.
+</div>
+
+<h2 id="s1-4">1.4. Многоугольники: общие понятия</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,30 180,25 200,100 120,150 30,120" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="40" cy="30" r="3" fill="#b41e28"/>
+      <circle cx="180" cy="25" r="3" fill="#b41e28"/>
+      <circle cx="200" cy="100" r="3" fill="#b41e28"/>
+      <circle cx="120" cy="150" r="3" fill="#b41e28"/>
+      <circle cx="30" cy="120" r="3" fill="#b41e28"/>
+    </svg>
+    <div class="fig-caption">Многоугольник</div>
+  </div>
+  <span class="label">Определение (Многоугольник).</span>
+  Фигура, составленная из отрезков так, что смежные отрезки не лежат на одной прямой, а несмежные не пересекаются.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <img src="images/convex_pol.png" alt="Выпуклый многоугольник">
+    <div class="fig-caption">Выпуклый многоугольник</div>
+  </div>
+  <span class="label">Определение (Выпуклый многоугольник).</span>
+  Многоугольник, который лежит по одну сторону от каждой прямой, содержащей его сторону.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,20 169.3,60 169.3,140 100,180 30.7,140 30.7,60" fill="#fdf6ef" stroke="#c8641e" stroke-width="2"/>
+      <circle cx="100" cy="100" r="3" fill="#b41e28"/>
+    </svg>
+    <div class="fig-caption">Правильный шестиугольник</div>
+  </div>
+  <span class="label">Определение (Правильный многоугольник).</span>
+  Выпуклый многоугольник, у которого все стороны равны и все углы равны.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Сумма углов n-угольника).</span>
+  Сумма внутренних углов выпуклого <span class="math">n</span>-угольника равна
+  <div class="formula-block"><span class="math">(n − 2) · 180°</span></div>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Сумма внешних углов выпуклого <span class="math">n</span>-угольника, взятых по одному при каждой вершине, равна <span class="math">360°</span>.
+</div>
+
+<h2 id="s1-5">1.5. Основные четырёхугольники</h2>
+<p>Ниже приведены краткие определения. Подробные свойства каждой фигуры будут даны в главе «Четырёхугольники».</p>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,30 210,30 170,120 10,120" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <text x="41" y="26" font-size="14" font-style="italic">A</text>
+      <text x="210" y="26" font-size="14" font-style="italic">B</text>
+      <text x="169" y="135" font-size="14" font-style="italic">C</text>
+      <text x="5" y="135" font-size="14" font-style="italic">D</text>
+    </svg>
+    <div class="fig-caption">Параллелограмм: AB ∥ CD, BC ∥ AD</div>
+  </div>
+  <span class="label">Определение (Параллелограмм).</span> Четырёхугольник, у которого противоположные стороны попарно параллельны.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+      <rect x="25" y="25" width="170" height="80" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 25 45 L 45 45 L 45 25" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <path d="M 175 25 L 175 45 L 195 45" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <path d="M 25 85 L 45 85 L 45 105" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <path d="M 175 105 L 175 85 L 195 85" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+    </svg>
+    <div class="fig-caption">Прямоугольник (все углы 90°)</div>
+  </div>
+  <span class="label">Определение (Прямоугольник).</span> Параллелограмм, у которого все углы прямые.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,20 170,90 100,160 30,90" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <line x1="100" y1="20" x2="100" y2="160" stroke="#b41e28" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="30" y1="90" x2="170" y2="90" stroke="#b41e28" stroke-width="1" stroke-dasharray="4,3"/>
+    </svg>
+    <div class="fig-caption">Ромб (все стороны равны, диагонали ⊥)</div>
+  </div>
+  <span class="label">Определение (Ромб).</span> Параллелограмм, у которого все стороны равны.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="30" width="140" height="120" fill="#fdf6ef" stroke="#c8641e" stroke-width="2"/>
+      <line x1="30" y1="30" x2="170" y2="150" stroke="#b41e28" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="170" y1="30" x2="30" y2="150" stroke="#b41e28" stroke-width="1" stroke-dasharray="4,3"/>
+    </svg>
+    <div class="fig-caption">Квадрат (все стороны и углы равны)</div>
+  </div>
+  <span class="label">Определение (Квадрат).</span> Прямоугольник, у которого все стороны равны (или ромб с прямыми углами).
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="80,30 190,30 210,120 20,120" fill="#fdf6ef" stroke="#c8641e" stroke-width="2"/>
+      <text x="70" y="26" font-size="14" font-style="italic">B</text>
+      <text x="193" y="26" font-size="14" font-style="italic">C</text>
+      <text x="213" y="135" font-size="14" font-style="italic">D</text>
+      <text x="12" y="135" font-size="14" font-style="italic">A</text>
+      <text x="120" y="22" font-size="13" font-style="italic" fill="#666">BC ∥ AD</text>
+    </svg>
+    <div class="fig-caption">Трапеция (BC ∥ AD, AB и CD — боковые)</div>
+  </div>
+  <span class="label">Определение (Трапеция).</span> Четырёхугольник, у которого две стороны параллельны (основания), а две другие — нет (боковые стороны).
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,20 170,80 100,180 30,80" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <circle cx="100" cy="20" r="3" fill="#b41e28"/>
+      <circle cx="170" cy="80" r="3" fill="#b41e28"/>
+      <circle cx="100" cy="180" r="3" fill="#b41e28"/>
+      <circle cx="30" cy="80" r="3" fill="#b41e28"/>
+      <text x="92" y="16" font-size="14" font-style="italic" fill="#b41e28">B</text>
+      <text x="175" y="78" font-size="14" font-style="italic" fill="#b41e28">C</text>
+      <text x="92" y="195" font-size="14" font-style="italic" fill="#b41e28">D</text>
+      <text x="15" y="78" font-size="14" font-style="italic" fill="#b41e28">A</text>
+    </svg>
+    <div class="fig-caption">Дельтоид: вершины A, B, C, D<br>AB = BC, AD = DC</div>
+  </div>
+  <span class="label">Определение (Дельтоид).</span> Четырёхугольник, у которого две пары смежных сторон равны.
+</div>
+
+<div class="example">
+  <span class="label">Пример (Примеры четырёхугольников).</span>
+  <ul>
+    <li>Квадрат является одновременно прямоугольником, ромбом и параллелограммом.</li>
+    <li>Ромб не всегда является квадратом.</li>
+    <li>Дельтоид — это «воздушный змей»: например, четырёхугольник со сторонами <span class="math">AB = AD</span> и <span class="math">CB = CD</span>.</li>
+  </ul>
+</div>
+
+<h2 id="s1-6">1.6. Окружность: базовые понятия</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="100" cy="100" r="3" fill="#b41e28"/>
+      <text x="95" y="95" font-size="14" font-style="italic" fill="#b41e28">O</text>
+      <line x1="100" y1="100" x2="175" y2="100" stroke="#1e6e32" stroke-width="2"/>
+      <text x="135" y="95" font-size="13" font-style="italic" fill="#1e6e32">R</text>
+    </svg>
+    <div class="fig-caption">Окружность с центром O и радиусом R</div>
+  </div>
+  <span class="label">Определение (Окружность).</span> Множество точек плоскости, равноудалённых от данной точки (центра).
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="100" cy="100" r="3" fill="#b41e28"/>
+      <line x1="100" y1="100" x2="153" y2="153" stroke="#1e6e32" stroke-width="2"/>
+      <text x="120" y="110" font-size="13" font-style="italic" fill="#1e6e32">R</text>
+    </svg>
+    <div class="fig-caption">Радиус R</div>
+  </div>
+  <span class="label">Определение (Радиус).</span> Отрезок, соединяющий центр с любой точкой окружности. Обозначение: <span class="math">R</span>.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="100" cy="100" r="3" fill="#b41e28"/>
+      <line x1="25" y1="100" x2="175" y2="100" stroke="#1e6e32" stroke-width="2"/>
+      <text x="90" y="92" font-size="13" font-style="italic" fill="#1e6e32">d = 2R</text>
+    </svg>
+    <div class="fig-caption">Диаметр d = 2R</div>
+  </div>
+  <span class="label">Определение (Диаметр).</span> Отрезок, проходящий через центр и соединяющий две точки окружности. <span class="math">d = 2R</span>.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <line x1="47" y1="47" x2="153" y2="47" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="47" cy="47" r="3" fill="#1e6e32"/>
+      <circle cx="153" cy="47" r="3" fill="#1e6e32"/>
+      <text x="30" y="48" font-size="13" font-style="italic">A</text>
+      <text x="158" y="48" font-size="13" font-style="italic">B</text>
+    </svg>
+    <div class="fig-caption">Хорда AB</div>
+  </div>
+  <span class="label">Определение (Хорда).</span> Отрезок, соединяющий две любые точки окружности.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 47 47 A 75 75 0 0 1 153 47" fill="none" stroke="#c8641e" stroke-width="4"/>
+      <circle cx="47" cy="47" r="3" fill="#b41e28"/>
+      <circle cx="153" cy="47" r="3" fill="#b41e28"/>
+      <text x="30" y="48" font-size="13" font-style="italic" fill="#b41e28">A</text>
+      <text x="158" y="48" font-size="13" font-style="italic" fill="#b41e28">B</text>
+    </svg>
+    <div class="fig-caption">Дуга AB</div>
+  </div>
+  <span class="label">Определение (Дуга окружности).</span> Часть окружности между двумя точками. Градусная мера дуги равна градусной мере центрального угла, который на неё опирается.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <line x1="10" y1="175" x2="190" y2="175" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="100" cy="175" r="3" fill="#1e6e32"/>
+      <text x="85" y="196" font-size="13" font-style="italic" fill="#1e6e32">точка касания</text>
+    </svg>
+    <div class="fig-caption">Касательная к окружности</div>
+  </div>
+  <span class="label">Определение (Касательная).</span> Прямая, имеющая с окружностью ровно одну общую точку (точку касания).
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <line x1="10" y1="60" x2="190" y2="60" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="36.6" cy="60" r="3" fill="#1e6e32"/>
+      <circle cx="163.4" cy="60" r="3" fill="#1e6e32"/>
+      <text x="20" y="55" font-size="13" font-style="italic" fill="#1e6e32">A</text>
+      <text x="168" y="55" font-size="13" font-style="italic" fill="#1e6e32">B</text>
+    </svg>
+    <div class="fig-caption">Секущая (пересекает в двух точках)</div>
+  </div>
+  <span class="label">Определение (Секущая).</span> Прямая, пересекающая окружность в двух точках.
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Окружность может быть описана вокруг многоугольника (все вершины лежат на окружности) или вписана в многоугольник (окружность касается всех сторон).
+</div>
+
+<h2 id="s1-7">1.7. Площади фигур</h2>
+
+<div class="definition"><span class="label">Определение (Площадь).</span> Положительная величина, характеризующая размер геометрической фигуры. Измеряется в квадратных единицах.</div>
+
+<p>Ниже приведены основные формулы площадей.</p>
+
+<div class="property">
+  <span class="label">Формулы площадей:</span>
+  <table>
+    <tr><th>Фигура</th><th>Формула площади</th></tr>
+    <tr><td>Квадрат со стороной <span class="math">a</span></td><td><span class="math">S = a²</span></td></tr>
+    <tr><td>Прямоугольник со сторонами <span class="math">a, b</span></td><td><span class="math">S = a · b</span></td></tr>
+    <tr><td>Параллелограмм (основание <span class="math">a</span>, высота <span class="math">h<sub>a</sub></span>)</td><td><span class="math">S = a · h<sub>a</sub></span></td></tr>
+    <tr><td>Ромб (диагонали <span class="math">d₁, d₂</span>)</td><td><span class="math">S = d₁d₂ / 2</span></td></tr>
+    <tr><td>Трапеция (основания <span class="math">a, b</span>, высота <span class="math">h</span>)</td><td><span class="math">S = (a+b)/2 · h</span></td></tr>
+    <tr><td>Треугольник (основание <span class="math">a</span>, высота <span class="math">h<sub>a</sub></span>)</td><td><span class="math">S = ½ a h<sub>a</sub></span></td></tr>
+    <tr><td>Произвольный треугольник (формула Герона)</td><td><span class="math">S = √(p(p−a)(p−b)(p−c))</span></td></tr>
+    <tr><td>Круг радиуса <span class="math">R</span></td><td><span class="math">S = πR²</span></td></tr>
+  </table>
+  <p>Здесь <span class="math">p = (a+b+c)/2</span> — полупериметр треугольника.</p>
+</div>
+
+<div class="remark">
+  Площади подобных фигур относятся как квадрат коэффициента подобия.
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

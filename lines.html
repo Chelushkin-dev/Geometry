@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прямые и параллельность — Олимпиадная геометрия</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="chapter-nav">
+  <ul>
+    <li><a href="index.html">Содержание</a></li>
+    <li><a href="basics.html">Основы</a></li>
+    <li><a href="lines.html">Прямые</a></li>
+    <li><a href="triangle.html">Треугольник</a></li>
+    <li><a href="trigonometry.html">Тригонометрия</a></li>
+    <li><a href="quadrilaterals.html">Четырёхугольники</a></li>
+    <li><a href="circle.html">Окружность</a></li>
+    <li><a href="triangle-circle.html">Треугольник и окружность</a></li>
+    <li><button type="button" class="theme-toggle" aria-label="Переключить тему">🌙 Тёмная</button></li>
+  </ul>
+</nav>
+
+<h1 id="ch2">2. Прямые, параллельность и пропорциональные отрезки</h1>
+
+<h2 id="s2-1">2.1. Аксиома и признаки параллельности</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="35" x2="210" y2="35" stroke="#1450a0" stroke-width="2"/>
+      <line x1="10" y1="85" x2="210" y2="85" stroke="#1e6e32" stroke-width="2"/>
+      <text x="200" y="25" font-size="16" font-style="italic" fill="#1450a0">a</text>
+      <text x="200" y="105" font-size="16" font-style="italic" fill="#1e6e32">b</text>
+    </svg>
+    <div class="fig-caption">Параллельные прямые a и b</div>
+  </div>
+  <span class="label">Определение (Параллельные прямые).</span>
+  Две прямые на плоскости называются параллельными, если они не пересекаются. Обозначение: <span class="math">a ∥ b</span>.
+</div>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="120" x2="200" y2="20" stroke="#1450a0" stroke-width="2"/>
+      <line x1="20" y1="20" x2="200" y2="120" stroke="#1e6e32" stroke-width="2"/>
+      <circle cx="110" cy="70" r="3" fill="#b41e28"/>
+      <text x="114" y="82" font-size="11" fill="#666">O</text>
+
+      <!-- α (правый и левый) -->
+      <path d="M 123.98 62.23 A 16 16 0 0 1 123.98 77.77" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <path d="M 96.02 77.77 A 16 16 0 0 1 96.02 62.23" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+
+      <!-- β (верхний и нижний) -->
+      <path d="M 123.98 62.23 A 16 16 0 0 0 96.02 62.23" fill="none" stroke="#c8641e" stroke-width="1.5"/>
+      <path d="M 123.98 77.77 A 16 16 0 0 1 96.02 77.77" fill="none" stroke="#c8641e" stroke-width="1.5"/>
+
+      <text x="130" y="74" font-size="13" font-style="italic" fill="#b41e28">α</text>
+      <text x="76" y="74" font-size="13" font-style="italic" fill="#b41e28">α</text>
+      <text x="105" y="54" font-size="13" font-style="italic" fill="#c8641e">β</text>
+      <text x="105" y="94" font-size="13" font-style="italic" fill="#c8641e">β</text>
+    </svg>
+  </div>
+  <span class="label">Теорема (Аксиома параллельных прямых (Евклида)).</span>
+  Через точку, не лежащую на данной прямой, можно провести ровно одну прямую, параллельную данной.
+</div>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <img src="images/lines_angs.png">
+  </div>
+  <span class="label">Теорема (Признаки параллельности двух прямых).</span>
+  Пусть две прямые <span class="math">a</span> и <span class="math">b</span> пересечены третьей прямой <span class="math">c</span> (секущей). Тогда <span class="math">a ∥ b</span>, если выполняется хотя бы одно из условий:
+  <ol>
+    <li><strong>Накрест лежащие углы равны:</strong> ∠1=∠7, ∠2=∠8, ∠3=∠5, ∠4=∠6.</li>
+    <li><strong>Соответственные углы равны:</strong> ∠1=∠5, ∠2=∠6, ∠3=∠7, ∠4=∠8.</li>
+    <li><strong>Сумма односторонних углов равна 180°:</strong> ∠1 + ∠6 = 180°, ... .</li>
+  </ol>
+</div>
+
+<div class="property">
+  <div class="fig-right">
+    <img src="images/lines_angs.png">
+  </div>
+  <span class="label">Свойства параллельных прямых.</span>
+  Если <span class="math">a ∥ b</span> и они пересечены секущей <span class="math">c</span>, то:
+  <ol>
+    <li>Накрест лежащие углы равны.</li>
+    <li>Соответственные углы равны.</li>
+    <li>Сумма односторонних углов равна <span class="math">180°</span>.</li>
+  </ol>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Если две прямые параллельны третьей, то они параллельны между собой:
+  <div class="formula-block"><span class="math">(a ∥ b) и (b ∥ c) ⇒ a ∥ c</span></div>
+</div>
+
+<h2 id="s2-2">2.2. Теорема Фалеса</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <img src="images/theor_Fales.png" alt="Теорема Фалеса: равные отрезки на двух прямых">
+    <div class="fig-caption">Теорема Фалеса</div>
+  </div>
+  <span class="label">Теорема (Теорема Фалеса (классическая)).</span>
+  Если на одной из двух прямых отложить последовательно несколько равных отрезков и через их концы провести параллельные прямые, пересекающие вторую прямую, то они отсекут на второй прямой равные между собой отрезки.
+</div>
+
+<div class="example">
+  <span class="label">Пример (Иллюстрация теоремы Фалеса).</span>
+  На прямой <span class="math">l₁</span> отложены равные отрезки <span class="math">AB = BC = CD</span>. Через точки <span class="math">A, B, C, D</span> проведены параллельные прямые, пересекающие прямую <span class="math">l₂</span> в точках <span class="math">A₁, B₁, C₁, D₁</span>. Тогда
+  <div class="formula-block"><span class="math">A₁B₁ = B₁C₁ = C₁D₁</span></div>
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Обобщённая теорема Фалеса).</span>
+  Параллельные прямые, пересекающие стороны угла, отсекают на них пропорциональные отрезки.<br><br>
+  Если <span class="math">B₁C₁ ∥ B₂C₂</span>, то
+  <div class="formula-block"><span class="math">AB₁ / AB₂ = AC₁ / AC₂</span></div>
+  В частности, если <span class="math">AB₁ = B₁B₂</span>, то <span class="math">AC₁ = C₁C₂</span>.
+</div>
+
+<div class="property">
+  <span class="label">Следствия обобщённой теоремы Фалеса (вне треугольника):</span>
+  <ol>
+    <li>Параллельные прямые отсекают на любых двух пересекающих их прямых пропорциональные отрезки.</li>
+    <li>Если отрезки на одной прямой пропорциональны отрезкам на другой прямой, то соединяющие их прямые параллельны (обратная теорема).</li>
+  </ol>
+</div>
+
+<h2 id="s2-3">2.3. Метод вспомогательной параллельной прямой</h2>
+
+<div class="info">
+  <span class="label">Важный олимпиадный приём:</span><br>
+  Если в задаче есть отношение отрезков, но нет явных параллельных прямых — <strong>проведите параллельную</strong> через нужную точку. Это позволяет «перенести» отношение на удобную прямую.
+</div>
+
+<div class="example">
+  <span class="label">Пример (Применение метода).</span>
+  Задача: На сторонах угла <span class="math">A</span> отмечены точки <span class="math">B</span> и <span class="math">C</span> на одной стороне, <span class="math">D</span> и <span class="math">E</span> на другой. Известно, что <span class="math">AB:BC = 2:3</span>. Через точку <span class="math">B</span> провели прямую, параллельную <span class="math">DE</span>. В каком отношении она разделит отрезок <span class="math">AD</span>?<br><br>
+  <strong>Идея:</strong> Параллельная прямая создаёт пропорцию напрямую по теореме Фалеса.
+</div>
+
+<h2 id="s2-4">2.4. Пропорциональные отрезки на нескольких параллельных прямых</h2>
+
+<div class="theorem">
+  <span class="label">Теорема (Теорема о пропорциональных отрезках).</span>
+  Если несколько параллельных прямых пересекают две другие прямые, то отрезки, высекаемые ими на одной прямой, пропорциональны отрезкам на другой прямой.
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Это прямое следствие обобщённой теоремы Фалеса. Удобно запомнить так:
+  <div class="formula-block"><span class="math">отрезок на первой прямой / соответствующий отрезок на второй прямой = const</span></div>
+</div>
+
+<h2 id="s2-5">2.5. Связь с будущими главами</h2>
+
+<div class="remark">
+  Теорема Фалеса и её обобщение — это фундамент для:
+  <ul>
+    <li>подобия треугольников,</li>
+    <li>свойства биссектрисы,</li>
+    <li>пропорциональных отрезков в трапеции,</li>
+    <li>координатного метода.</li>
+  </ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Треугольник — Олимпиадная геометрия</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="chapter-nav">
+  <ul>
+    <li><a href="index.html">Содержание</a></li>
+    <li><a href="basics.html">Основы</a></li>
+    <li><a href="lines.html">Прямые</a></li>
+    <li><a href="triangle.html">Треугольник</a></li>
+    <li><a href="trigonometry.html">Тригонометрия</a></li>
+    <li><a href="quadrilaterals.html">Четырёхугольники</a></li>
+    <li><a href="circle.html">Окружность</a></li>
+    <li><a href="triangle-circle.html">Треугольник и окружность</a></li>
+    <li><button type="button" class="theme-toggle" aria-label="Переключить тему">🌙 Тёмная</button></li>
+  </ul>
+</nav>
+
+<h1 id="ch3">3. Треугольник</h1>
+
+<h2 id="s3-1">3.1. Общие понятия</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,160 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="110" cy="20" r="3.5" fill="#b41e28"/>
+      <circle cx="30" cy="160" r="3.5" fill="#b41e28"/>
+      <circle cx="190" cy="160" r="3.5" fill="#b41e28"/>
+      <text x="103" y="14" font-size="15" font-style="italic" fill="#b41e28">A</text>
+      <text x="15" y="172" font-size="15" font-style="italic" fill="#b41e28">B</text>
+      <text x="195" y="172" font-size="15" font-style="italic" fill="#b41e28">C</text>
+    </svg>
+    <div class="fig-caption">Треугольник ABC</div>
+  </div>
+  <span class="label">Определение (Треугольник).</span>
+  Треугольник — это геометрическая фигура, состоящая из трёх точек (вершин), не лежащих на одной прямой, и трёх отрезков (сторон), их соединяющих. Обозначение: <span class="math">△ABC</span>.
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- равнобедренный -->
+      <polygon points="55,20 30,150 80,150" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- равносторонний -->
+      <polygon points="155,20 120,150 190,150" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <!-- разносторонний внизу (маленькая подпись) -->
+      <text x="20" y="170" font-size="11" fill="#666">равнобедр.</text>
+      <text x="128" y="170" font-size="11" fill="#666">равностор.</text>
+      <text x="20" y="14" font-size="11" fill="#666">по сторонам</text>
+    </svg>
+    <div class="fig-caption">Классификация по сторонам</div>
+  </div>
+  <span class="label">Определение (Классификация треугольников).</span>
+  <strong>По сторонам:</strong>
+  <ul>
+    <li><em>Разносторонний</em> — все стороны разные.</li>
+    <li><em>Равнобедренный</em> — две стороны равны (боковые), третья — основание.</li>
+    <li><em>Равносторонний</em> — все стороны равны.</li>
+  </ul>
+  <strong>По углам:</strong>
+  <ul>
+    <li><em>Остроугольный</em> — все углы &lt; 90°.</li>
+    <li><em>Прямоугольный</em> — один угол = 90°.</li>
+    <li><em>Тупоугольный</em> — один угол &gt; 90°.</li>
+  </ul>
+</div>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- остроугольный: x = 10..80 -->
+      <polygon points="45,20 10,130 80,130" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <text x="10" y="152" font-size="10" fill="#666">остроуг.</text>
+
+      <!-- прямоугольный: x = 110..180 -->
+      <polygon points="110,130 110,20 180,130" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <path d="M 110 110 L 130 110 L 130 130" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <text x="110" y="152" font-size="10" fill="#666">прямоуг.</text>
+
+      <!-- тупоугольный: x = 220..290 -->
+      <polygon points="230,20 200,130 290,130" fill="#fdf6ef" stroke="#c8641e" stroke-width="2"/>
+      <text x="210" y="152" font-size="10" fill="#666">тупоуг.</text>
+    </svg>
+    <div class="fig-caption">Классификация по углам</div>
+  </div>
+  <span class="label">Классификация по углам (виды).</span>
+  Треугольники различаются по величине углов: остроугольный, прямоугольный, тупоугольный.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Сумма углов треугольника).</span>
+  Сумма внутренних углов любого треугольника равна <span class="math">180°</span>:
+  <div class="formula-block"><span class="math">∠A + ∠B + ∠C = 180°</span></div>
+</div>
+
+<h2 id="s3-2">3.2. Внешние углы треугольника</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,30 200,30 110,130" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <line x1="200" y1="30" x2="220.1" y2="7.7" stroke="#1450a0" stroke-width="2" stroke-dasharray="5,3"/>
+
+      <!-- внешний угол при C: от CA (180°) до продолжения BC (311.99°), против часовой? -->
+      <path d="M 178 30 A 22 22 0 0 1 214.7 13.65" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <text x="80" y="23" font-size="14" fill="#b41e28">внешний угол</text>
+
+      <circle cx="40" cy="30" r="3" fill="#b41e28"/>
+      <circle cx="200" cy="30" r="3" fill="#b41e28"/>
+      <circle cx="110" cy="130" r="3" fill="#b41e28"/>
+      <text x="28" y="24" font-size="13" font-style="italic">A</text>
+      <text x="205" y="24" font-size="13" font-style="italic">C</text>
+      <text x="105" y="146" font-size="13" font-style="italic">B</text>
+    </svg>
+    <div class="fig-caption">Внешний угол при вершине C</div>
+  </div>
+  <span class="label">Определение (Внешний угол треугольника).</span>
+  Угол, смежный с внутренним углом треугольника. При каждой вершине можно построить два внешних угла (они равны как вертикальные).
+</div>
+
+<div class="property">
+  <span class="label">Свойства внешних углов:</span>
+  <ol>
+    <li>Внешний угол треугольника равен сумме двух внутренних, не смежных с ним: <span class="math">∠A<sub>внеш</sub> = ∠B + ∠C</span>.</li>
+    <li>Внешний угол больше любого внутреннего, не смежного с ним.</li>
+    <li>Сумма трёх внешних углов треугольника (взятых по одному при каждой вершине) равна <span class="math">360°</span>.</li>
+  </ol>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Если треугольник тупоугольный, то внешние углы при острых вершинах — тупые, а при тупой вершине — острый.
+</div>
+
+<h2 id="s3-3">3.3. Равенство треугольников</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- СУС -->
+      <polygon points="20,30 10,90 75,80" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 17 50 A 22 22 0 0 0 35 44" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <polygon points="130,30 120,90 185,80" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <path d="M 127 50 A 22 22 0 0 0 145 44" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <text x="70" y="45" font-size="12" fill="#b41e28">СУС</text>
+      <line x1="20" y1="30" x2="10" y2="90" stroke="#ff0000" stroke-width="3" />
+      <line x1="130" y1="30" x2="120" y2="90" stroke="#ff0000" stroke-width="3" />
+
+      <line x1="20"  y1="30" x2="75"  y2="80" stroke="#ff0000" stroke-width="3" />
+      <line x1="130" y1="30" x2="185" y2="80" stroke="#ff0000" stroke-width="3" />
+
+
+      <!-- УСУ -->
+      <polygon points="20,130 10,190 75,180" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 17 150 A 22 22 0 0 0 35 144" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <polygon points="130,130 120,190 185,180" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <path d="M 127 150 A 22 22 0 0 0 145 144" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <path d="M 123 170 A 22 22 0 0 1 138 187" fill="none" stroke="#0000ff" stroke-width="1.5"/>
+      <path d="M 13 170 A 22 22 0 0 1 28 187" fill="none" stroke="#0000ff" stroke-width="1.5"/>
+      <line x1="10", y1="190", x2="20" y2="130" stroke="#ff0000" stroke-width="3"/>
+      <line x1="120", y1="190", x2="130" y2="130" stroke="#ff0000" stroke-width="3"/>
+      <text x="70" y="145" font-size="12" fill="#c8641e">УСУ</text>
+    </svg>
+    <div class="fig-caption">Иллюстрация признаков СУС и УСУ</div>
+  </div>
+  <span class="label">Определение (Равные треугольники).</span>
+  Треугольники называются равными, если их можно совместить движением (наложением). У равных треугольников равны соответствующие стороны и углы.
+</div>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- ССС: два треугольника с равными сторонами -->
+      <polygon points="20,30 10,140 85,120" fill="#eef4fb" stroke="#ff0000" stroke-width="2"/>
+      <polygon points="130,30 120,140 195,120" fill="#f2faf5" stroke="#ff0000" stroke-width="2"/>
+      <text x="30" y="165" font-size="11" fill="#1450a0">ABC</text>
+      <text x="140" y="165" font-size="11" fill="#1e6e32">A₁B₁C₁</text>
+    </svg>
+    <div class="fig-caption">Признак ССС</div>
+  </div>
+  <span class="label">Теорема (Признаки равенства треугольников).</span>
+  <ol>
+    <li><strong>Первый признак (СУС):</strong> Если две стороны и угол между ними одного треугольника равны соответственно двум сторонам и углу между ними другого треугольника, то такие треугольники равны.</li>
+    <li><strong>Второй признак (УСУ):</strong> Если сторона и два прилежащих к ней угла одного треугольника равны соответственно стороне и двум прилежащим к ней углам другого треугольника, то такие треугольники равны.</li>
+    <li><strong>Третий признак (ССС):</strong> Если три стороны одного треугольника равны соответственно трём сторонам другого треугольника, то такие треугольники равны.</li>
+  </ol>
+</div>
+
+<div class="example">
+  <span class="label">Пример (Признак равенства прямоугольных треугольников).</span>
+  Для прямоугольных треугольников достаточно:
+  <ul>
+    <li>по двум катетам;</li>
+    <li>по катету и прилежащему острому углу;</li>
+    <li>по катету и противолежащему острому углу;</li>
+    <li>по гипотенузе и острому углу;</li>
+    <li>по гипотенузе и катету.</li>
+  </ul>
+</div>
+
+<h2 id="s3-4">3.4. Подобные треугольники</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- большой треугольник -->
+      <polygon points="40,20 10,150 170,150" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- маленький вложенный, подобный -->
+      <polygon points="40,20 24,90 110,90" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <text x="20" y="165" font-size="13" fill="#1450a0">△ABC</text>
+      <text x="35" y="105" font-size="12" fill="#1e6e32">∼△A₁B₁C₁</text>
+    </svg>
+    <div class="fig-caption">Подобные треугольники</div>
+  </div>
+  <span class="label">Определение (Подобные треугольники).</span>
+  Два треугольника называются подобными, если углы одного соответственно равны углам другого, а стороны пропорциональны. Обозначение: <span class="math">△ABC ∼ △A₁B₁C₁</span>.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Признаки подобия треугольников).</span>
+  <ol>
+    <li><strong>Первый признак (по двум углам):</strong> Если два угла одного треугольника соответственно равны двум углам другого, то такие треугольники подобны.</li>
+    <li><strong>Второй признак (по углу и пропорциональным сторонам):</strong> Если две стороны одного треугольника пропорциональны двум сторонам другого и углы между этими сторонами равны, то треугольники подобны.</li>
+    <li><strong>Третий признак (по трём сторонам):</strong> Если три стороны одного треугольника пропорциональны трём сторонам другого, то треугольники подобны.</li>
+  </ol>
+</div>
+
+<div class="property">
+  <span class="label">Свойства подобных треугольников.</span>
+  Пусть <span class="math">△ABC ∼ △A₁B₁C₁</span> с коэффициентом подобия <span class="math">k = AB / A₁B₁</span>.
+  <ol>
+    <li>Отношение периметров равно <span class="math">k</span>.</li>
+    <li>Отношение площадей равно <span class="math">k²</span>.</li>
+    <li>Отношение соответствующих высот, медиан, биссектрис равно <span class="math">k</span>.</li>
+    <li>Отношение радиусов вписанных окружностей равно <span class="math">k</span>.</li>
+    <li>Отношение радиусов описанных окружностей равно <span class="math">k</span>.</li>
+  </ol>
+</div>
+
+<h2 id="s3-5">3.5. Медианы треугольника</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="80,20 30,160 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- медиана из A к середине BC -->
+      <line x1="80" y1="20" x2="110" y2="160" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="110" cy="160" r="3" fill="#b41e28"/>
+      <text x="73" y="14" font-size="15" font-style="italic">A</text>
+      <text x="15" y="172" font-size="15" font-style="italic">B</text>
+      <text x="195" y="172" font-size="15" font-style="italic">C</text>
+      <text x="100" y="90" font-size="12" font-style="italic" fill="#b41e28">m</text>
+      <text x="103" y="175" font-size="12" font-style="italic" fill="#888888">M</text>
+    </svg>
+    <div class="fig-caption">Медиана AM</div>
+  </div>
+  <span class="label">Определение (Медиана).</span> Отрезок, соединяющий вершину треугольника с серединой противоположной стороны.
+</div>
+
+<div class="property">
+  <span class="label">Свойства медиан:</span>
+  <ol>
+    <li>Медиана делит треугольник на два равновеликих треугольника (равной площади).</li>
+    <li>Три медианы пересекаются в одной точке (центроид, центр тяжести).</li>
+    <li>Точка пересечения медиан делит каждую медиану в отношении <span class="math">2:1</span>, считая от вершины: <span class="math">AO : OM = 2 : 1</span>.</li>
+    <li>Медианы треугольника делят его на шесть равновеликих треугольников.</li>
+    <li>Формула длины медианы: <span class="math">m<sub>a</sub>² = (2b² + 2c² − a²) / 4</span>.</li>
+  </ol>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  В прямоугольном треугольнике медиана, проведённая к гипотенузе, равна половине гипотенузы.
+</div>
+
+<h2 id="s3-6">3.6. Биссектрисы треугольника</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,160 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- биссектриса из A -->
+      <line x1="110" y1="20" x2="120" y2="160" stroke="#b41e28" stroke-width="2"/>
+      <!-- равные углы при A -->
+      <path d="M 90 50 A 30 30 0 0 0 112 50" fill="none" stroke="#1e6e32" stroke-width="1.5"/>
+      <path d="M 128 50 A 30 30 0 0 1 112 50" fill="none" stroke="#1e6e32" stroke-width="1.5"/>
+      <text x="96" y="60" font-size="12" fill="#1e6e32">α</text>
+      <text x="118" y="60" font-size="12" fill="#1e6e32">α</text>
+    </svg>
+    <div class="fig-caption">Биссектриса из вершины A</div>
+  </div>
+  <span class="label">Определение (Биссектриса треугольника).</span> Отрезок биссектрисы угла треугольника от вершины до противоположной стороны.
+</div>
+
+<div class="property">
+  <span class="label">Свойства биссектрис:</span>
+  <ol>
+    <li><strong>Основное свойство:</strong> Биссектриса делит противоположную сторону на отрезки, пропорциональные прилежащим сторонам: <span class="math">BD / DC = AB / AC</span>.</li>
+    <li><strong>Обратно:</strong> если отрезок делит противоположную сторону в соотношении <span class="math">BD / DC = AB / AC</span>, то это биссектриса.</li>
+    <li>Три биссектрисы треугольника пересекаются в одной точке — центре вписанной окружности.</li>
+    <li>Точка пересечения биссектрис равноудалена от всех сторон треугольника.</li>
+    <li>Формула длины биссектрисы: <span class="math">l<sub>a</sub>² = bc (1 − a² / (b+c)²)</span>.</li>
+    <li>Биссектриса делит площадь треугольника пропорционально прилежащим сторонам.</li>
+  </ol>
+</div>
+
+<h2 id="s3-7">3.7. Высоты треугольника</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,160 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- высота из A к BC -->
+      <line x1="110" y1="20" x2="110" y2="160" stroke="#b41e28" stroke-width="2"/>
+      <path d="M 110 140 L 130 140 L 130 160" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <text x="113" y="90" font-size="12" font-style="italic" fill="#b41e28">h</text>
+      <text x="105" y="175" font-size="12" fill="#888888">H</text>
+      <text x="105" y="17" font-size="12" fill="#888888">A</text>
+    </svg>
+    <div class="fig-caption">Высота AH</div>
+  </div>
+  <span class="label">Определение (Высота треугольника).</span> Перпендикуляр, опущенный из вершины треугольника на прямую, содержащую противоположную сторону.
+</div>
+
+<div class="property">
+  <span class="label">Свойства высот:</span>
+  <ol>
+    <li>В остроугольном треугольнике все три высоты лежат внутри треугольника и пересекаются в одной точке — ортоцентре.</li>
+    <li>В тупоугольном треугольнике две высоты падают на продолжения сторон, ортоцентр лежит вне треугольника.</li>
+    <li>В прямоугольном треугольнике высота из вершины прямого угла обладает особыми свойствами.</li>
+    <li>Точки пересечения высот, медиан и биссектрис различны (кроме равностороннего треугольника).</li>
+  </ol>
+</div>
+
+<h2 id="s3-8">3.8. Равнобедренный треугольник</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,160 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- равные стороны AB и AC -->
+      <line x1="30" y1="160" x2="190" y2="160" stroke="#b41e28" stroke-width="3"/>
+      <!-- основание BC -->
+      <text x="50" y="90" font-size="12" fill="#1450a0">AB</text>
+      <text x="150" y="90" font-size="12" fill="#1450a0">AC</text>
+      <text x="100" y="175" font-size="12" fill="#b41e28">BC — основание</text>
+    </svg>
+    <div class="fig-caption">Равнобедренный треугольник
+      AB=AC
+    </div>
+  </div>
+  <span class="label">Определение (Равнобедренный треугольник).</span> Треугольник, у которого две стороны равны. Равные стороны называются боковыми, третья — основанием.
+</div>
+
+<div class="property">
+  <span class="label">Свойства равнобедренного треугольника:</span>
+  <ol>
+    <li>Углы при основании равны.</li>
+    <li>Медиана, проведённая к основанию, является также биссектрисой и высотой.</li>
+    <li>Медианы, биссектрисы и высоты, проведённые к боковым сторонам, равны.</li>
+    <li>Если в треугольнике два угла равны, то он равнобедренный.</li>
+    <li>Высота, опущенная на основание, делит треугольник на два равных прямоугольных треугольника.</li>
+  </ol>
+</div>
+
+<h2 id="s3-9">3.9. Равносторонний треугольник</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,160 190,160" fill="#f2faf5" stroke="#1e6e32" stroke-width="2"/>
+      <text x="60" y="85" font-size="12" fill="#1e6e32">a</text>
+      <text x="150" y="85" font-size="12" fill="#1e6e32">a</text>
+      <text x="110" y="175" font-size="12" fill="#1e6e32">a</text>
+      <text x="100" y="45" font-size="12" fill="#1e6e32">60°</text>
+    </svg>
+    <div class="fig-caption">Равносторонний треугольник</div>
+  </div>
+  <span class="label">Определение (Равносторонний треугольник).</span> Треугольник, у которого все стороны равны. Частный случай равнобедренного.
+</div>
+
+<div class="property">
+  <span class="label">Свойства равностороннего треугольника:</span>
+  <ol>
+    <li>Все углы равны <span class="math">60°</span>.</li>
+    <li>Медианы, биссектрисы, высоты совпадают и равны.</li>
+    <li>Точки пересечения медиан, биссектрис, высот и серединных перпендикуляров совпадают (центр треугольника).</li>
+    <li>Радиус описанной окружности: <span class="math">R = a / √3</span>.</li>
+    <li>Радиус вписанной окружности: <span class="math">r = a / (2√3)</span>.</li>
+    <li>Площадь: <span class="math">S = a²√3 / 4</span>.</li>
+  </ol>
+</div>
+
+<h2 id="s3-10">3.10. Прямоугольный треугольник</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="30,160 30,30 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <!-- прямой угол при вершине B (30,160) -->
+      <path d="M 30 140 L 50 140 L 50 160" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <text x="70" y="100" font-size="12" font-style="italic" fill="#1450a0">c</text>
+      <text x="15" y="100" font-size="12" font-style="italic" fill="#1450a0">a</text>
+      <text x="100" y="175" font-size="12" font-style="italic" fill="#1450a0">b</text>
+      <text x="25" y="25" font-size="13" font-style="italic">A</text>
+      <text x="10" y="172" font-size="13" font-style="italic">B</text>
+      <text x="195" y="172" font-size="13" font-style="italic">C</text>
+    </svg>
+    <div class="fig-caption">Прямоугольный треугольник</div>
+  </div>
+  <span class="label">Определение (Прямоугольный треугольник).</span> Треугольник, содержащий прямой угол (90°). Сторона, лежащая напротив прямого угла, называется гипотенузой, две другие — катетами.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Теорема Пифагора).</span>
+  В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов:
+  <div class="formula-block"><span class="math">c² = a² + b²</span></div>
+  где <span class="math">c</span> — гипотенуза, <span class="math">a, b</span> — катеты.
+</div>
+
+<div class="property">
+  <span class="label">Свойства прямоугольного треугольника:</span>
+  <ol>
+    <li><strong>Медиана к гипотенузе:</strong> Медиана, проведённая к гипотенузе, равна её половине.</li>
+    <li><strong>Обратное:</strong> Если медиана равна половине стороны, к которой проведена, то треугольник прямоугольный.</li>
+    <li><strong>Высота из прямого угла:</strong> <span class="math">h² = a<sub>c</sub> · b<sub>c</sub></span>, <span class="math">a² = c · a<sub>c</sub></span>, <span class="math">b² = c · b<sub>c</sub></span>, где <span class="math">a<sub>c</sub>, b<sub>c</sub></span> — проекции катетов на гипотенузу.</li>
+    <li><strong>Катет против угла 30°:</strong> Катет, лежащий против угла 30°, равен половине гипотенузы.</li>
+    <li><strong>Признак:</strong> Если катет равен половине гипотенузы, то противолежащий угол равен 30°.</li>
+    <li><strong>Вписанная окружность:</strong> <span class="math">r = (a + b − c) / 2</span>.</li>
+    <li><strong>Описанная окружность:</strong> <span class="math">R = c / 2</span>.</li>
+  </ol>
+</div>
+
+<div class="example">
+  <span class="label">Пример (Египетский треугольник).</span>
+  Треугольник со сторонами <span class="math">3, 4, 5</span> — прямоугольный. Это самый известный пример пифагоровой тройки.
+</div>
+
+<h2 id="s3-11">3.11. Площадь треугольника</h2>
+
+<div class="property">
+  <span class="label">Формулы площади треугольника:</span>
+  <ol>
+    <li><strong>Через основание и высоту:</strong> <span class="math">S = ½ a h<sub>a</sub></span>.</li>
+    <li><strong>Формула Герона:</strong> <span class="math">S = √(p(p−a)(p−b)(p−c))</span>, <span class="math">p = (a+b+c)/2</span>.</li>
+    <li><strong>Через две стороны и угол между ними:</strong> <span class="math">S = ½ ab sin γ</span>.</li>
+    <li><strong>Через радиус описанной окружности:</strong> <span class="math">S = abc / (4R)</span>.</li>
+    <li><strong>Через радиус вписанной окружности:</strong> <span class="math">S = p r</span>.</li>
+    <li><strong>Прямоугольный треугольник:</strong> <span class="math">S = ½ ab</span> (где <span class="math">a, b</span> — катеты).</li>
+    <li><strong>Равносторонний треугольник:</strong> <span class="math">S = a²√3 / 4</span>.</li>
+  </ol>
+</div>
+
+<h2 id="s3-12">3.12. Замечательные точки и линии</h2>
+
+<div class="definition">
+  <span class="label">Определение (Замечательные точки).</span>
+  <ul>
+    <li><strong>Центроид</strong> — точка пересечения медиан.</li>
+    <li><strong>Ортоцентр</strong> — точка пересечения высот.</li>
+    <li><strong>Инцентр</strong> — точка пересечения биссектрис (центр вписанной окружности).</li>
+    <li><strong>Центр описанной окружности</strong> — точка пересечения серединных перпендикуляров.</li>
+  </ul>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  В равностороннем треугольнике все четыре точки совпадают.
+</div>
+
+<h2 id="s3-13">3.13. Теоремы Чевы и Менелая</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <!-- Стороны треугольника -->
+  <line x1="100" y1="400" x2="300" y2="100" stroke="#8e44ad" stroke-width="2"/>
+  <line x1="300" y1="100" x2="500" y2="400" stroke="#d35400" stroke-width="2"/>
+  <line x1="100" y1="400" x2="500" y2="400" stroke="#27ae60" stroke-width="2"/>
+  
+  <!-- Продолжение AC -->
+  <line x1="500" y1="400" x2="700" y2="400" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- Секущая -->
+  <line x1="-8" y1="156" x2="752" y2="446" stroke="#2980b9" stroke-width="1.5"/>
+  
+  <!-- Точки пересечения и вершины -->
+  <circle cx="208" cy="239" r="3" fill="#c0392b"/>
+  <circle cx="456" cy="334" r="3" fill="#c0392b"/>
+  <circle cx="627" cy="399" r="3" fill="#c0392b"/>
+  <circle cx="100" cy="400" r="3" fill="#c0392b"/>
+  <circle cx="300" cy="100" r="3" fill="#c0392b"/>
+  <circle cx="500" cy="400" r="3" fill="#c0392b"/>
+  
+  <!-- Подписи вершин -->
+  <text x="80" y="425" font-family="Arial" font-size="14" font-style="italic" fill="#c0392b">A</text>
+  <text x="301" y="73" font-family="Arial" font-size="14" font-style="italic" fill="#c0392b">B</text>
+  <text x="485" y="425" font-family="Arial" font-size="14" font-style="italic" fill="#c0392b">C</text>
+  
+  <!-- Подписи точек пересечения -->
+  <text x="203" y="216" font-family="Arial" font-size="12" font-style="italic" fill="#2980b9">C₁</text>
+  <text x="476" y="317" font-family="Arial" font-size="12" font-style="italic" fill="#2980b9">A₁</text>
+  <text x="641" y="378" font-family="Arial" font-size="12" font-style="italic" fill="#2980b9">B₁</text>
+  
+</svg>
+    <div class="fig-caption">Теорема Чевы</div>
+  </div>
+  <span class="label">Теорема (Теорема Чевы).</span>
+  В треугольнике <span class="math">ABC</span> отрезки <span class="math">AA₁, BB₁, CC₁</span> пересекаются в одной точке тогда и только тогда, когда
+  <div class="formula-block"><span class="math">(AC₁ / C₁B) · (BA₁ / A₁C) · (CB₁ / B₁A) = 1</span></div>
+</div>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+      <line x1="100" y1="400" x2="300" y2="100" stroke="#8e44ad" stroke-width="9"/>
+      <line x1="300" y1="100" x2="500" y2="400" stroke="#d35400" stroke-width="9"/>
+      <line x1="100" y1="400" x2="500" y2="400" stroke="#27ae60" stroke-width="9"/>
+      <line x1="500" y1="400" x2="700" y2="400" stroke="#27ae60" stroke-width="6" stroke-dasharray="15,15"/>
+      <line x1="-8" y1="156" x2="752" y2="446" stroke="#2980b9" stroke-width="6"/>
+      <circle cx="208" cy="239" r="5" fill="#c0392b" stroke="black" stroke-width="3"/>
+      <circle cx="456" cy="334" r="5" fill="#c0392b" stroke="black" stroke-width="3"/>
+      <circle cx="627" cy="399" r="5" fill="#c0392b" stroke="black" stroke-width="3"/>
+      <circle cx="100" cy="400" r="5" fill="#c0392b" stroke="black" stroke-width="3"/>
+      <circle cx="300" cy="100" r="5" fill="#c0392b" stroke="black" stroke-width="3"/>
+      <circle cx="500" cy="400" r="5" fill="#c0392b" stroke="black" stroke-width="3"/>
+      <text x="80" y="455" font-family="Arial" font-size="60" fill="#c0392b">A</text>
+      <text x="301" y="73" font-family="Arial" font-size="60" fill="#c0392b">B</text>
+      <text x="485" y="455" font-family="Arial" font-size="60" fill="#c0392b">C</text>
+      <text x="160" y="216" font-family="Arial" font-size="54" fill="#2980b9">C₁</text>
+      <text x="470" y="317" font-family="Arial" font-size="54" fill="#2980b9">A₁</text>
+      <text x="641" y="378" font-family="Arial" font-size="54" fill="#2980b9">B₁</text>
+    </svg>
+    <div class="fig-caption">Теорема Менелая</div>
+  </div>
+  <span class="label">Теорема (Теорема Менелая).</span>
+  В треугольнике ABC точки <span class="math">A₁, B₁, C₁</span> лежат на прямых <span class="math">BC, CA, AB</span> соответственно. Они лежат на одной прямой тогда и только тогда, когда
+  <div class="formula-block"><span class="math">(AC₁ / C₁B) · (BA₁ / A₁C) · (CB₁ / B₁A) = 1</span></div>
+</div>
+
+<h2 id="s3-14">3.14. Тригонометрия в треугольнике</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,160 190,160" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <text x="80" y="85" font-size="12" font-style="italic">c</text>
+      <text x="133" y="85" font-size="12" font-style="italic">b</text>
+      <text x="100" y="155" font-size="12" font-style="italic">a</text>
+      <text x="20" y="160" font-size="12" fill="#b41e28">B</text>
+      <text x="190" y="160" font-size="12" fill="#b41e28">C</text>
+      <text x="105" y="14" font-size="12" fill="#b41e28">A</text>
+    </svg>
+    <div class="fig-caption">К теореме синусов и косинусов</div>
+  </div>
+  <span class="label">Теорема (Теорема синусов).</span>
+  Стороны треугольника пропорциональны синусам противолежащих углов:
+  <div class="formula-block"><span class="math">a / sin A = b / sin B = c / sin C = 2R</span></div>
+  где <span class="math">R</span> — радиус описанной окружности.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Теорема косинусов).</span>
+  Квадрат стороны треугольника равен сумме квадратов двух других сторон минус удвоенное произведение этих сторон на косинус угла между ними:
+  <div class="formula-block"><span class="math">a² = b² + c² − 2bc cos A</span></div>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Теорема Пифагора — частный случай теоремы косинусов при <span class="math">A = 90°</span>.
+</div>
+
+<h2 id="s3-15">3.15. Вписанная и описанная окружности (кратко)</h2>
+<p>Здесь даны основные формулы. Подробно тема раскрыта в главе «Треугольник и окружности».</p>
+
+<div class="property">
+  <span class="label">Вписанная окружность:</span>
+  <ul>
+    <li>Центр — пересечение биссектрис.</li>
+    <li><span class="math">r = S / p</span>.</li>
+    <li>Для прямоугольного: <span class="math">r = (a+b−c) / 2</span>.</li>
+    <li>Для равностороннего: <span class="math">r = a / (2√3)</span>.</li>
+  </ul>
+</div>
+
+<div class="property">
+  <span class="label">Описанная окружность:</span>
+  <ul>
+    <li>Центр — пересечение серединных перпендикуляров.</li>
+    <li><span class="math">R = abc / (4S)</span>.</li>
+    <li>Для прямоугольного: <span class="math">R = c / 2</span>.</li>
+    <li>Для равностороннего: <span class="math">R = a / √3</span>.</li>
+  </ul>
+</div>
+
+<h2 id="s3-16">3.16. Полезные факты для олимпиад</h2>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  <ol>
+    <li>Если два треугольника имеют равные высоты, то их площади относятся как основания.</li>
+    <li>Медиана делит треугольник на два равновеликих.</li>
+    <li>Биссектриса делит площадь пропорционально прилежащим сторонам.</li>
+    <li>В любом треугольнике сумма расстояний от любой внутренней точки до сторон постоянна (для равностороннего).</li>
+    <li>Формула Эйлера: <span class="math">d² = R(R − 2r)</span>, где <span class="math">d</span> — расстояние между центрами вписанной и описанной окружностей.</li>
+  </ol>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

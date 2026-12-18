@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Треугольник и окружности — Олимпиадная геометрия</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="chapter-nav">
+  <ul>
+    <li><a href="index.html">Содержание</a></li>
+    <li><a href="basics.html">Основы</a></li>
+    <li><a href="lines.html">Прямые</a></li>
+    <li><a href="triangle.html">Треугольник</a></li>
+    <li><a href="trigonometry.html">Тригонометрия</a></li>
+    <li><a href="quadrilaterals.html">Четырёхугольники</a></li>
+    <li><a href="circle.html">Окружность</a></li>
+    <li><a href="triangle-circle.html">Треугольник и окружность</a></li>
+    <li><button type="button" class="theme-toggle" aria-label="Переключить тему">🌙 Тёмная</button></li>
+  </ul>
+</nav>
+
+<h1 id="ch7">7. Треугольник и окружности</h1>
+
+<h2 id="s7-1">7.1. Вписанная окружность</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- треугольник -->
+      <polygon points="110,20 30,170 190,170" fill="#f2faf5" stroke="#1450a0" stroke-width="2"/>
+      
+      <!-- вписанная окружность (касается всех сторон) -->
+      <!-- Центр I(110, 122), Радиус r=48 -->
+      <circle cx="110" cy="122" r="48" fill="none" stroke="#b41e28" stroke-width="2"/>
+      
+      <!-- инцентр I -->
+      <circle cx="110" cy="122" r="3" fill="#b41e28"/>
+      
+      <!-- биссектрисы (пунктиром) -->
+      <!-- Вертикальная биссектриса из A -->
+      <line x1="110" y1="20" x2="110" y2="170" stroke="#1e6e32" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- Биссектриса из B (проходит через I) -->
+      <line x1="30" y1="170" x2="110" y2="122" stroke="#1e6e32" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- Биссектриса из C (проходит через I) -->
+      <line x1="190" y1="170" x2="110" y2="122" stroke="#1e6e32" stroke-width="1" stroke-dasharray="4,3"/>
+      
+      <!-- точки касания (точно рассчитанные) -->
+      <circle cx="110" cy="170" r="2.5" fill="#c8641e"/>
+      <circle cx="67.647" cy="99.412" r="2.5" fill="#c8641e"/>
+      <circle cx="152.353" cy="99.412" r="2.5" fill="#c8641e"/>
+      
+      <text x="103" y="14" font-size="13" font-style="italic">A</text>
+      <text x="15" y="182" font-size="13" font-style="italic">B</text>
+      <text x="195" y="182" font-size="13" font-style="italic">C</text>
+      <text x="118" y="118" font-size="13" font-style="italic" fill="#b41e28">I</text>
+    </svg>
+    <div class="fig-caption">Вписанная окружность, инцентр I</div>
+  </div>
+  <span class="label">Определение (Вписанная окружность треугольника).</span> Окружность называется вписанной в треугольник, если она касается всех его сторон. Треугольник в этом случае называется <strong>описанным</strong> около окружности.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Существование и единственность).</span>
+  В любой треугольник можно вписать окружность, и притом только одну.
+</div>
+
+<div class="property">
+  <span class="label">Центр вписанной окружности.</span>
+  Лежит на пересечении биссектрис углов треугольника. Обозначение: <span class="math">I</span> (инцентр).
+</div>
+
+<div class="property">
+  <span class="label">Свойство точек касания.</span>
+  Отрезки касательных, проведённых из вершин треугольника к вписанной окружности, равны:
+  <div class="formula-block"><span class="math">AB₁ = AC₁ = x, BA₁ = BC₁ = y, CA₁ = CB₁ = z</span></div>
+  Стороны: <span class="math">a = y + z, b = z + x, c = x + y</span>.
+</div>
+
+<div class="property">
+  <span class="label">Радиус вписанной окружности:</span>
+  <div class="formula-block"><span class="math">r = S / p</span></div>
+  где <span class="math">S</span> — площадь, <span class="math">p = (a+b+c)/2</span> — полупериметр.
+</div>
+
+<div class="property">
+  <span class="label">Частные случаи:</span>
+  <ol>
+    <li>Прямоугольный треугольник: <span class="math">r = (a + b − c) / 2</span>.</li>
+    <li>Равносторонний: <span class="math">r = a / (2√3)</span>.</li>
+    <li>Равнобедренный: <span class="math">r = b/2 · √((2a − b)/(2a + b))</span>.</li>
+  </ol>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Расстояние от вершины до точки касания вписанной окружности с прилежащей стороной равно полупериметру минус противолежащая сторона: <span class="math">AB₁ = p − a, BA₁ = p − b, CA₁ = p − c</span>.
+</div>
+
+<h2 id="s7-2">7.2. Описанная окружность</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- описанная окружность -->
+      <!-- Центр O(110, 109.62), Радиус R≈89.62 -->
+      <circle cx="110" cy="109.62" r="89.62" fill="none" stroke="#1450a0" stroke-width="2"/>
+      
+      <!-- треугольник, вписанный в неё -->
+      <polygon points="110,20 30,150 190,150" fill="#eef4fb" stroke="#b41e28" stroke-width="2"/>
+      
+      <!-- центр O -->
+      <circle cx="110" cy="109.62" r="3" fill="#b41e28"/>
+      
+      <!-- серединные перпендикуляры (пунктиром) -->
+      <!-- К стороне BC (вертикальная линия x=110) -->
+      <line x1="110" y1="10" x2="110" y2="190" stroke="#1e6e32" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- К стороне AB (через середину (70,85) и центр) -->
+      <line x1="30" y1="60" x2="190" y2="150" stroke="#1e6e32" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- К стороне AC (через середину (150,85) и центр) -->
+      <line x1="190" y1="60" x2="30" y2="150" stroke="#1e6e32" stroke-width="1" stroke-dasharray="4,3"/>
+      
+      <text x="103" y="14" font-size="13" font-style="italic">A</text>
+      <text x="15" y="160" font-size="13" font-style="italic">B</text>
+      <text x="195" y="160" font-size="13" font-style="italic">C</text>
+      <text x="118" y="106" font-size="13" font-style="italic" fill="#b41e28">O</text>
+    </svg>
+    <div class="fig-caption">Описанная окружность, центр O</div>
+  </div>
+  <span class="label">Определение (Описанная окружность треугольника).</span> Окружность называется описанной около треугольника, если она проходит через все его вершины. Треугольник называется <strong>вписанным</strong> в окружность.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Существование и единственность).</span>
+  Около любого треугольника можно описать окружность, и притом только одну.
+</div>
+
+<div class="property">
+  <span class="label">Центр описанной окружности.</span>
+  Лежит на пересечении серединных перпендикуляров к сторонам. Обозначение: <span class="math">O</span>.
+  <ul>
+    <li>Для остроугольного — внутри треугольника.</li>
+    <li>Для прямоугольного — на середине гипотенузы.</li>
+    <li>Для тупоугольного — вне треугольника.</li>
+  </ul>
+</div>
+
+<div class="property">
+  <span class="label">Радиус описанной окружности:</span>
+  <div class="formula-block"><span class="math">R = abc / (4S) = a / (2 sin A)</span></div>
+</div>
+
+<div class="property">
+  <span class="label">Частные случаи:</span>
+  <ol>
+    <li>Прямоугольный: <span class="math">R = c / 2</span>.</li>
+    <li>Равносторонний: <span class="math">R = a / √3</span>.</li>
+    <li>Равнобедренный: <span class="math">R = a² / (2h)</span>.</li>
+  </ol>
+</div>
+
+<div class="fact-box def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 -20 220 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="150" x2="190" y2="150" stroke="#1450a0" stroke-width="2"/>
+      <line x1="30" y1="150" x2="30" y2="30" stroke="#1450a0" stroke-width="2"/>
+      <line x1="30" y1="30" x2="190" y2="150" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 30 130 L 50 130 L 50 150" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <circle cx="110" cy="90" r="100" fill="none" stroke="#1e6e32" stroke-width="2" stroke-dasharray="6,3"/>
+      <line x1="30" y1="150" x2="110" y2="90" stroke="#c8641e" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="110" cy="90" r="3" fill="#b41e28"/>
+      <text x="20" y="26" font-size="12" font-style="italic">A</text>
+      <text x="15" y="165" font-size="12" font-style="italic">B</text>
+      <text x="195" y="165" font-size="12" font-style="italic">C</text>
+      <text x="118" y="86" font-size="12" font-style="italic" fill="#b41e28">O</text>
+    </svg>
+  </div>
+  <span class="label">Факт.</span>
+  В прямоугольном треугольнике медиана, проведённая к гипотенузе, равна радиусу описанной окружности.
+</div>
+
+<h2 id="s7-3">7.3. Вневписанная окружность</h2>
+
+<div class="definition">
+  <span class="label">Определение (Вневписанная окружность).</span>
+  Окружность, которая касается одной стороны треугольника и продолжений двух других его сторон. У любого треугольника существует <strong>три</strong> вневписанных окружности.
+</div>
+
+<div class="theorem">
+  <span class="label">Теорема (Существование и единственность).</span>
+  Биссектрисы двух внешних углов треугольника и биссектриса внутреннего угла, не смежного с ними, пересекаются в одной точке — центре вневписанной окружности.
+  <ul>
+    <li><span class="math">J<sub>A</sub></span> — центр, касающийся стороны <span class="math">a = BC</span>,</li>
+    <li><span class="math">J<sub>B</sub></span> — центр, касающийся стороны <span class="math">b = CA</span>,</li>
+    <li><span class="math">J<sub>C</sub></span> — центр, касающийся стороны <span class="math">c = AB</span>.</li>
+  </ul>
+  Радиусы: <span class="math">r<sub>a</sub>, r<sub>b</sub>, r<sub>c</sub></span>.
+</div>
+
+<div class="property def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,30 50,130 170,130" fill="#fdf6ef" stroke="#1450a0" stroke-width="2"/>
+      <line x1="50" y1="130" x2="19.13" y2="181.45" stroke="#1450a0" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="170" y1="130" x2="200.87" y2="181.45" stroke="#1450a0" stroke-width="1" stroke-dasharray="4,3"/>
+      <circle cx="110" cy="235.97" r="105.97" fill="none" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="110" cy="130" r="3" fill="#c8641e"/>
+      <circle cx="19.13" cy="181.45" r="3" fill="#c8641e"/>
+      <circle cx="200.87" cy="181.45" r="3" fill="#c8641e"/>
+      <circle cx="110" cy="235.97" r="3" fill="#b41e28"/>
+      <text x="103" y="24" font-size="13" font-style="italic">A</text>
+      <text x="35" y="142" font-size="13" font-style="italic">B</text>
+      <text x="175" y="142" font-size="13" font-style="italic">C</text>
+      <text x="118" y="232" font-size="12" font-style="italic" fill="#b41e28">J<tspan font-size="9" dy="2">A</tspan></text>
+    </svg>
+    <div class="fig-caption">Вневписанная окружность (касается BC)</div>
+  </div>
+  <span class="label">Радиусы вневписанных окружностей:</span>
+  <div class="formula-block"><span class="math">r<sub>a</sub> = S / (p − a), r<sub>b</sub> = S / (p − b), r<sub>c</sub> = S / (p − c)</span></div>
+</div>
+
+<div class="property">
+  <span class="label">Связь площадей:</span>
+  <div class="formula-block"><span class="math">S = r<sub>a</sub>(p − a) = r<sub>b</sub>(p − b) = r<sub>c</sub>(p − c) = √(r · r<sub>a</sub> · r<sub>b</sub> · r<sub>c</sub>)</span></div>
+</div>
+
+<div class="property">
+  <span class="label">Связь радиусов:</span>
+  <ol>
+    <li><span class="math">1/r = 1/r<sub>a</sub> + 1/r<sub>b</sub> + 1/r<sub>c</sub></span>.</li>
+    <li><span class="math">r<sub>a</sub> r<sub>b</sub> = p(p − c)</span>.</li>
+    <li><span class="math">r r<sub>a</sub> = (p − b)(p − c)</span>.</li>
+    <li><strong>Формула Эйлера:</strong> <span class="math">4R = r<sub>a</sub> + r<sub>b</sub> + r<sub>c</sub> − r</span>.</li>
+    <li><span class="math">OJ<sub>A</sub>² = R² + 2R r<sub>a</sub></span>.</li>
+  </ol>
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт (Связь с треугольником).</span>
+  <ol>
+    <li>Исходный треугольник <span class="math">ABC</span> является ортотреугольником для треугольника <span class="math">J<sub>A</sub>J<sub>B</sub>J<sub>C</sub></span>.</li>
+    <li>Центры <span class="math">I, J<sub>A</sub>, J<sub>B</sub>, J<sub>C</sub></span> образуют ортоцентрическую систему точек.</li>
+    <li>Радикальный центр вневписанных окружностей — центр Шпикера.</li>
+  </ol>
+</div>
+
+<div class="example">
+  <span class="label">Пример (Построение вневписанной окружности).</span>
+  <ol>
+    <li>Построить внешние углы при двух вершинах треугольника.</li>
+    <li>Провести биссектрисы этих внешних углов до пересечения — это центр.</li>
+    <li>Опустить перпендикуляр из центра на сторону — это радиус.</li>
+    <li>Провести окружность.</li>
+  </ol>
+</div>
+
+<h2 id="s7-4">7.4. Теорема синусов</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="110" cy="100" r="80" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <polygon points="110,20 40.72,140 179.28,140" fill="#eef4fb" stroke="#b41e28" stroke-width="2"/>
+      <text x="103" y="14" font-size="13" font-style="italic">A</text>
+      <text x="22" y="150" font-size="13" font-style="italic">B</text>
+      <text x="184" y="150" font-size="13" font-style="italic">C</text>
+      <text x="68" y="85" font-size="11" font-style="italic" fill="#1e6e32">c</text>
+      <text x="152" y="85" font-size="11" font-style="italic" fill="#1e6e32">b</text>
+      <text x="110" y="155" font-size="11" font-style="italic" fill="#1e6e32">a</text>
+      <line x1="110" y1="100" x2="110" y2="20" stroke="#c8641e" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="114" y="62" font-size="10" font-style="italic" fill="#c8641e">R</text>
+    </svg>
+    <div class="fig-caption">a / sin A = 2R</div>
+  </div>
+  <span class="label">Теорема (Теорема синусов).</span>
+  В любом треугольнике <span class="math">ABC</span>:
+  <div class="formula-block"><span class="math">a / sin A = b / sin B = c / sin C = 2R</span></div>
+</div>
+
+<div class="consequence">
+  <span class="label">Следствия:</span>
+  <ol>
+    <li>Против большей стороны лежит больший угол, и наоборот.</li>
+    <li><span class="math">a = 2R sin A</span>.</li>
+    <li>Площадь: <span class="math">S = 2R² sin A sin B sin C</span>.</li>
+  </ol>
+</div>
+
+<h2 id="s7-5">7.5. Теорема косинусов</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,20 30,150 190,150" fill="#eef4fb" stroke="#1450a0" stroke-width="2"/>
+      <path d="M 55 150 A 25 25 0 0 0 43.1 128.7" fill="none" stroke="#1e6e32" stroke-width="1.5"/>
+      <text x="58" y="142" font-size="12" fill="#1e6e32">B</text>
+      <text x="103" y="14" font-size="13" font-style="italic">A</text>
+      <text x="15" y="160" font-size="13" font-style="italic">B</text>
+      <text x="195" y="160" font-size="13" font-style="italic">C</text>
+      <text x="80" y="90" font-size="11" font-style="italic" fill="#1e6e32">c</text>
+      <text x="140" y="90" font-size="11" font-style="italic" fill="#1e6e32">b</text>
+      <text x="110" y="165" font-size="11" font-style="italic" fill="#1e6e32">a</text>
+    </svg>
+    <div class="fig-caption">a² = b² + c² − 2bc cos A</div>
+  </div>
+  <span class="label">Теорема (Теорема косинусов).</span>
+  <div class="formula-block"><span class="math">a² = b² + c² − 2bc cos A</span></div>
+  <div class="formula-block"><span class="math">b² = a² + c² − 2ac cos B</span></div>
+  <div class="formula-block"><span class="math">c² = a² + b² − 2ab cos C</span></div>
+</div>
+
+<div class="consequence">
+  <span class="label">Следствия:</span>
+  <ol>
+    <li>Теорема Пифагора — частный случай при <span class="math">A = 90°</span>.</li>
+    <li><span class="math">cos A = (b² + c² − a²) / (2bc)</span>.</li>
+    <li>Определение типа треугольника:
+      <ul>
+        <li><span class="math">a² + b² &gt; c²</span> — угол <span class="math">C</span> острый,</li>
+        <li><span class="math">a² + b² = c²</span> — угол <span class="math">C</span> прямой,</li>
+        <li><span class="math">a² + b² &lt; c²</span> — угол <span class="math">C</span> тупой.</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<h2 id="s7-6">7.6. Связь между вписанной и описанной окружностями</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="110" cy="100" r="85" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="110" cy="124.8" r="38.9" fill="none" stroke="#1e6e32" stroke-width="2"/>
+      <polygon points="110,15 53.68,163.67 166.32,163.67" fill="none" stroke="#b41e28" stroke-width="1.5"/>
+      <circle cx="110" cy="100" r="3" fill="#1450a0"/>
+      <circle cx="110" cy="124.8" r="3" fill="#1e6e32"/>
+      <line x1="110" y1="100" x2="110" y2="124.8" stroke="#c8641e" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="118" y="96" font-size="12" font-style="italic" fill="#1450a0">O</text>
+      <text x="118" y="122" font-size="12" font-style="italic" fill="#1e6e32">I</text>
+      <text x="118" y="115" font-size="11" fill="#c8641e">d</text>
+    </svg>
+    <div class="fig-caption">d² = R(R − 2r)</div>
+  </div>
+  <span class="label">Теорема (Формула Эйлера).</span>
+  Расстояние <span class="math">d</span> между центрами вписанной и описанной окружностей:
+  <div class="formula-block"><span class="math">d² = R(R − 2r)</span>, где <br>R - радиус описанной окружности, r - радиус вписанной</div>
+</div>
+
+<div class="consequence">
+  <span class="label">Следствие Эйлера:</span>
+  <ol>
+    <li><span class="math">R ≥ 2r</span>, равенство — только для равностороннего треугольника.</li>
+    <li>Центры вписанной и описанной окружностей совпадают только в равностороннем треугольнике.</li>
+  </ol>
+</div>
+
+<div class="property">
+  <span class="label">Другие полезные формулы:</span>
+  <ol>
+    <li><span class="math">OI² = R² − 2Rr</span>.</li>
+    <li><span class="math">AI = r / sin(A/2)</span>.</li>
+    <li><span class="math">d<sub>a</sub> = R cos A</span>.</li>
+  </ol>
+</div>
+
+<h2 id="s7-7">7.7. Теорема Птолемея</h2>
+
+<div class="theorem def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="110" cy="110" r="95" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <polygon points="110,15 205,110 110,205 15,110" fill="#eef4fb" stroke="#b41e28" stroke-width="2"/>
+      <line x1="110" y1="15" x2="110" y2="205" stroke="#1e6e32" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="205" y1="110" x2="15" y2="110" stroke="#1e6e32" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="98" y="12" font-size="13" font-style="italic">A</text>
+      <text x="208" y="115" font-size="13" font-style="italic">B</text>
+      <text x="98" y="220" font-size="13" font-style="italic">C</text>
+      <text x="2" y="115" font-size="13" font-style="italic">D</text>
+    </svg>
+    <div class="fig-caption">AC · BD = AB · CD + BC · AD</div>
+  </div>
+  <span class="label">Теорема (Теорема Птолемея).</span>
+  Для четырёхугольника <span class="math">ABCD</span>, вписанного в окружность:
+  <div class="formula-block"><span class="math">AC · BD = AB · CD + BC · AD</span></div>
+</div>
+
+<div class="example">
+  <span class="label">Пример (Пример Птолемея).</span>
+  Для прямоугольника со сторонами <span class="math">a</span> и <span class="math">b</span>:
+  <span class="math">AC · BD = d² = a² + b²</span>, а с другой стороны: <span class="math">AB · CD + BC · AD = a² + b²</span>.
+</div>
+
+<h2 id="s7-8">7.8. Вписанные и описанные четырёхугольники (повторение)</h2>
+
+<div class="property">
+  <span class="label">Вписанный четырёхугольник:</span>
+  <ol>
+    <li>Сумма противоположных углов равна 180°.</li>
+    <li>Внешний угол равен внутреннему, не смежному с ним.</li>
+    <li>Теорема Птолемея.</li>
+    <li>Формула Брахмагупты: <span class="math">S = √((p−a)(p−b)(p−c)(p−d))</span>, <span class="math">p = (a+b+c+d)/2</span>.</li>
+  </ol>
+</div>
+
+<div class="property">
+  <span class="label">Описанный четырёхугольник:</span>
+  <ol>
+    <li><span class="math">AB + CD = BC + AD</span>.</li>
+    <li><span class="math">S = p r</span>.</li>
+  </ol>
+</div>
+
+<h2 id="s7-9">7.9. Окружность, вписанная в угол</h2>
+
+<div class="definition def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="170" x2="200" y2="170" stroke="#1450a0" stroke-width="2"/>
+      <line x1="30" y1="170" x2="139.28" y2="39.78" stroke="#1450a0" stroke-width="2"/>
+      <circle cx="147.96" cy="115" r="55" fill="none" stroke="#b41e28" stroke-width="2"/>
+      <line x1="30" y1="170" x2="165.95" y2="106.61" stroke="#1e6e32" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="147.96" cy="115" r="3" fill="#b41e28"/>
+      <circle cx="147.96" cy="170" r="2.5" fill="#c8641e"/>
+      <circle cx="105.83" cy="79.64" r="2.5" fill="#c8641e"/>
+      <text x="18" y="182" font-size="13" font-style="italic">O</text>
+      <text x="205" y="172" font-size="13" font-style="italic">B</text>
+      <text x="140" y="22" font-size="13" font-style="italic">A</text>
+      <text x="154" y="112" font-size="12" font-style="italic" fill="#b41e28">I</text>
+    </svg>
+    <div class="fig-caption">Центр на биссектрисе, касается обеих сторон</div>
+  </div>
+  <span class="label">Определение (Окружность, вписанная в угол).</span> Окружность называется вписанной в угол, если она касается обеих сторон угла. Её центр лежит на биссектрисе угла.
+</div>
+
+<div class="fact-box">
+  <span class="label">Факт.</span>
+  Если угол между сторонами равен <span class="math">α</span>, то центральный угол между радиусами, проведёнными в точки касания, равен <span class="math">180° − α</span>.
+</div>
+
+<h2 id="s7-10">7.10. Олимпиадные факты и приёмы</h2>
+
+<div class="fact-box def-with-fig">
+  <div class="fig-right">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="110" cy="100" r="80" fill="none" stroke="#1450a0" stroke-width="2"/>
+      <polygon points="110,20 188.78,113.89 40.72,140" fill="#eef4fb" stroke="#b41e28" stroke-width="2"/>
+      <circle cx="123.89" cy="178.78" r="3.5" fill="#1e6e32"/>
+      <line x1="110" y1="20" x2="123.89" y2="178.78" stroke="#1e6e32" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="115.89" cy="87.36" r="3.5" fill="#c8641e"/>
+      <line x1="123.89" y1="178.78" x2="188.78" y2="113.89" stroke="#782882" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="123.89" y1="178.78" x2="40.72" y2="140" stroke="#782882" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="123.89" y1="178.78" x2="115.89" y2="87.36" stroke="#782882" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="103" y="14" font-size="12" font-style="italic">A</text>
+      <text x="193" y="112" font-size="12" font-style="italic">B</text>
+      <text x="32" y="150" font-size="12" font-style="italic">C</text>
+      <text x="130" y="192" font-size="12" font-style="italic" fill="#1e6e32">D</text>
+      <text x="122" y="84" font-size="12" font-style="italic" fill="#c8641e">I</text>
+    </svg>
+    <div class="fig-caption">Лемма о трезубце: DB = DC = DI</div>
+  </div>
+  <span class="label">Факт.</span>
+  <ol>
+    <li><strong>Лемма о трезубце (теорема о трилистнике):</strong> В треугольнике <span class="math">ABC</span> инцентр <span class="math">I</span> и точка <span class="math">D</span> — пересечение биссектрисы угла <span class="math">A</span> с описанной окружностью. Тогда <span class="math">DB = DC = DI</span>.</li>
+    <li><strong>Вневписанная окружность:</strong> <span class="math">r<sub>a</sub> = S / (p − a)</span>.</li>
+    <li><strong>Ортотреугольник:</strong> Треугольник, вершины которого — основания высот исходного. Ортоцентр исходного — инцентр его ортотреугольника.</li>
+    <li><strong>Окружность девяти точек:</strong> Середины сторон, основания высот и середины отрезков от ортоцентра до вершин лежат на одной окружности (окружности Эйлера). Её радиус <span class="math">R/2</span>.</li>
+  </ol>
+</div>
+
+<div class="remark">
+  <strong>Главный совет для олимпиад:</strong>
+  <ul>
+    <li>Увидели окружность — ищите вписанные углы, опирающиеся на нужные дуги.</li>
+    <li>Увидели вписанный четырёхугольник — сумма противоположных углов 180°.</li>
+    <li>Увидели касательную — перпендикуляр и теорема о касательной и секущей.</li>
+    <li>Увидели биссектрису — подумайте о вписанной окружности.</li>
+  </ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
